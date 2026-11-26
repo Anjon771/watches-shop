@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' — Watches Shop' : 'Watches Shop — Curated Horology' %></title>
+  <meta name="description" content="Curated mechanical, chronograph, and minimalist timepieces crafted for precision and enduring style.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-wordmark">Watches Shop</a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="/" class="nav-link <%= currentPage === 'home' ? 'is-active' : '' %>">Home</a>
+        <a href="/#aboutUs" class="nav-link">About</a>
+        <a href="/categories" class="nav-link <%= currentPage === 'categories' ? 'is-active' : '' %>">Categories</a>
+        <a href="/shop" class="nav-link <%= currentPage === 'shop' ? 'is-active' : '' %>">Shop</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/cart" class="bag-link" aria-label="Shopping bag with <%= cartCount %> items">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="tabular-nums">Bag (<%= cartCount %>)</span>
+        </a>
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <ul class="mobile-nav-list">
+        <li><a href="/" class="mobile-nav-link">Home</a></li>
+        <li><a href="/#aboutUs" class="mobile-nav-link">About</a></li>
+        <li><a href="/categories" class="mobile-nav-link">Categories</a></li>
+        <li><a href="/shop" class="mobile-nav-link">Shop</a></li>
+      </ul>
+    </div>
+  </header>
+  <main>

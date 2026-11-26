@@ -1,0 +1,110 @@
+<%- include('partials/header', { pageTitle: selectedCategory ? selectedCategory.name : 'Shop' }) %>
+
+<section class="page-banner">
+  <div class="container">
+    <p class="kicker"><%= selectedCategory ? 'Filtered Collection' : 'Complete Catalog' %></p>
+    <h1 class="display-title"><%= selectedCategory ? selectedCategory.name : 'All Timepieces' %></h1>
+    <p class="lead-copy mt-xs">
+      <%= selectedCategory ? selectedCategory.description : 'Browse our complete selection of inspected automatic, chronograph, and minimalist watches.' %>
+    </p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="shop-toolbar">
+    <div class="filter-tabs" role="navigation" aria-label="Filter by category">
+      <a href="/shop?sort=<%= encodeURIComponent(sort) %><%= query ? '&q=' + encodeURIComponent(query) : '' %>" class="filter-tab <%= !selectedCategory ? 'is-active' : '' %>">
+        All Watches
+      </a>
+      <% categories.forEach(function(category) { %>
+        <a
+          href="/shop?id=<%= category.id %>&sort=<%= encodeURIComponent(sort) %><%= query ? '&q=' + encodeURIComponent(query) : '' %>"
+          class="filter-tab <%= selectedCategory && selectedCategory.id === category.id ? 'is-active' : '' %>"
+        >
+          <%= category.name %>
+        </a>
+      <% }); %>
+    </div>
+
+    <form action="/shop" method="get" class="shop-controls-form">
+      <% if (selectedCategory) { %>
+        <input type="hidden" name="id" value="<%= selectedCategory.id %>">
+      <% } %>
+      <label for="shopSearch" class="sr-only">Search watches</label>
+      <input
+        id="shopSearch"
+        class="input-control search-input"
+        type="search"
+        name="q"
+        value="<%= query %>"
+        placeholder="Search model or caliber..."
+      >
+      <label for="shopSort" class="sr-only">Sort watches</label>
+      <select id="shopSort" name="sort" class="select-control" onchange="this.form.submit()">
+        <option value="featured" <%= sort === 'featured' ? 'selected' : '' %>>Sort: Featured</option>
+        <option value="price-asc" <%= sort === 'price-asc' ? 'selected' : '' %>>Price: Low to High</option>
+        <option value="price-desc" <%= sort === 'price-desc' ? 'selected' : '' %>>Price: High to Low</option>
+        <option value="name-asc" <%= sort === 'name-asc' ? 'selected' : '' %>>Name: A to Z</option>
+      </select>
+      <button type="submit" class="btn btn-secondary">Apply</button>
+    </form>
+  </div>
+
+  <% if (addedWatch) { %>
+    <div class="notice-banner" role="status">
+      <span>Added <strong><%= addedWatch.name %></strong> to your shopping bag.</span>
+      <a href="/cart" class="text-action-link">View Bag (<%= cartCount %>)</a>
+    </div>
+  <% } %>
+
+  <% if (products.length > 0) { %>
+    <div class="grid-3 pb-xl">
+      <% products.forEach(function(product) { %>
+        <article class="card">
+          <a href="/product?id=<%= product.id %>" class="media-frame media-frame--4-3">
+            <img
+              src="/img/p<%= product.id %>.jpg"
+              alt="<%= product.name %>"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <div class="img-fallback">
+              <span><%= product.name %></span>
+            </div>
+          </a>
+
+          <div class="card-body">
+            <p class="card-meta"><%= product.categoryName %> · <%= product.reference %></p>
+            <h2 class="card-title">
+              <a href="/product?id=<%= product.id %>"><%= product.name %></a>
+            </h2>
+            <p class="card-desc"><%= product.movement %> · <%= product.waterResistance %></p>
+
+            <div class="card-footer-row">
+              <span class="price-text">$<%= product.price.toLocaleString('en-US') %></span>
+              <div class="flex-row-gap">
+                <a href="/product?id=<%= product.id %>" class="btn btn-subtle">Details</a>
+                <form action="/cart/add" method="post">
+                  <input type="hidden" name="id" value="<%= product.id %>">
+                  <input type="hidden" name="quantity" value="1">
+                  <input type="hidden" name="returnTo" value="<%= currentUrl %>">
+                  <button type="submit" class="btn btn-primary" aria-label="Add <%= product.name %> to bag">Add</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <h2 class="section-title">No timepieces match your filter</h2>
+      <p class="lead-copy empty-lead">
+        Try clearing your search term or switching back to the complete collection.
+      </p>
+      <a href="/shop" class="btn btn-primary">Reset Filters</a>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

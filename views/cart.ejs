@@ -1,0 +1,91 @@
+<%- include('partials/header', { pageTitle: 'Shopping Bag' }) %>
+
+<section class="page-banner">
+  <div class="container">
+    <p class="kicker">Order Review</p>
+    <h1 class="display-title">Shopping Bag</h1>
+    <p class="lead-copy mt-xs">
+      <%= summary.itemCount === 0 ? 'Your bag is currently empty.' : summary.itemCount + (summary.itemCount === 1 ? ' timepiece selected for insured dispatch.' : ' timepieces selected for insured dispatch.') %>
+    </p>
+  </div>
+</section>
+
+<div class="container">
+  <% if (summary.items.length > 0) { %>
+    <div class="cart-layout">
+      <div class="cart-list">
+        <% summary.items.forEach(function(item) { %>
+          <div class="cart-row">
+            <a href="/product?id=<%= item.id %>" class="cart-thumb">
+              <img
+                src="/img/p<%= item.id %>.jpg"
+                alt="<%= item.name %>"
+                referrerpolicy="no-referrer"
+              >
+            </a>
+
+            <div>
+              <p class="card-meta cart-meta-tight"><%= item.categoryName %> · <%= item.reference %></p>
+              <h2 class="card-title cart-item-title">
+                <a href="/product?id=<%= item.id %>"><%= item.name %></a>
+              </h2>
+              <p class="price-text cart-unit-price">
+                $<%= item.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %> each
+              </p>
+            </div>
+
+            <div class="stepper" role="group" aria-label="Quantity for <%= item.name %>">
+              <form action="/cart/update" method="post" class="flex-inline">
+                <input type="hidden" name="id" value="<%= item.id %>">
+                <input type="hidden" name="quantity" value="<%= item.quantity - 1 %>">
+                <button type="submit" class="stepper-btn" aria-label="Decrease quantity for <%= item.name %>">−</button>
+              </form>
+              <span class="stepper-val"><%= item.quantity %></span>
+              <form action="/cart/update" method="post" class="flex-inline">
+                <input type="hidden" name="id" value="<%= item.id %>">
+                <input type="hidden" name="quantity" value="<%= item.quantity + 1 %>">
+                <button type="submit" class="stepper-btn" aria-label="Increase quantity for <%= item.name %>">+</button>
+              </form>
+            </div>
+
+            <div class="cart-line-col">
+              <span class="price-text">$<%= item.lineTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></span>
+              <a href="/delete_cart?id=<%= item.id %>" class="remove-btn" aria-label="Remove <%= item.name %> from bag">Remove</a>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+
+      <aside class="summary-box" aria-label="Order summary">
+        <h2 class="section-title summary-heading">Order Summary</h2>
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span class="mono">$<%= summary.subTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></span>
+        </div>
+        <div class="summary-line">
+          <span>Insured Courier</span>
+          <span class="mono">$<%= summary.shipping.toFixed(2) %></span>
+        </div>
+        <div class="summary-line summary-line--total">
+          <span>Total</span>
+          <span class="mono">$<%= summary.total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></span>
+        </div>
+
+        <div class="flex-col-gap-sm mt-lg">
+          <a href="/checkout" class="btn btn-primary btn-full">Proceed to Checkout</a>
+          <a href="/shop" class="btn btn-secondary btn-full">Continue Shopping</a>
+        </div>
+      </aside>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <h2 class="section-title">Your shopping bag is empty</h2>
+      <p class="lead-copy empty-lead">
+        Explore our curated mechanical, chronograph, and minimalist watches to begin your order.
+      </p>
+      <a href="/shop" class="btn btn-primary">Explore Collection</a>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

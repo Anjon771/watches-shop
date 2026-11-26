@@ -1,0 +1,47 @@
+<%- include('partials/header', { pageTitle: 'Collections' }) %>
+
+<section class="page-banner">
+  <div class="container">
+    <p class="kicker">Curated Disciplines</p>
+    <h1 class="display-title">Watch Collections</h1>
+    <p class="lead-copy mt-sm">
+      Select a discipline to explore mechanical tool watches, classic dress references, and modern minimalist silhouettes.
+    </p>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="container">
+    <div class="grid-3">
+      <% categories.forEach(function(category) { %>
+        <article class="card">
+          <a href="/shop?id=<%= category.id %>" class="media-frame media-frame--4-3">
+            <img
+              src="/img/p<%= category.id %>.jpg"
+              alt="<%= category.name %>"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <div class="img-fallback">
+              <span><%= category.name %></span>
+            </div>
+          </a>
+
+          <div class="card-body">
+            <p class="card-meta"><%= category.count %> Timepieces · Available Now</p>
+            <h2 class="card-title">
+              <a href="/shop?id=<%= category.id %>"><%= category.name %></a>
+            </h2>
+            <p class="card-desc"><%= category.description %></p>
+
+            <div class="card-footer-row">
+              <a href="/shop?id=<%= category.id %>" class="btn btn-primary btn-full">Explore <%= category.name %></a>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

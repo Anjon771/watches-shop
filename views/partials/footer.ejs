@@ -1,0 +1,52 @@
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">Watches Shop</h2>
+          <p class="footer-text">
+            Independent horology boutique offering inspected automatic, chronograph, and minimalist dress timepieces with insured global delivery.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/categories">Collections</a></li>
+            <li><a href="/shop">All Timepieces</a></li>
+            <li><a href="/cart">Shopping Bag</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Collector Dispatch</h2>
+          <p class="footer-text">Receive new caliber arrivals and private exhibition notes.</p>
+          <form action="/subscribe" method="post" class="newsletter-form">
+            <label for="subscribeEmail" class="sr-only">Email address</label>
+            <input
+              id="subscribeEmail"
+              class="newsletter-input"
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              required
+            >
+            <button class="newsletter-btn" type="submit">Subscribe</button>
+          </form>
+          <% if (typeof subscribed !== 'undefined' && subscribed) { %>
+            <p class="newsletter-status">Thank you for subscribing to our dispatch.</p>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Watches Shop. All rights reserved.</span>
+        <span>Insured Courier Delivery · 2-Year Movement Warranty</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

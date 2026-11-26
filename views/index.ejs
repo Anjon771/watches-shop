@@ -1,0 +1,178 @@
+<%- include('partials/header', { pageTitle: 'Curated Horology' }) %>
+
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Curated Horology Boutique</p>
+        <h1 class="display-title">Precision Timepieces Built for Generations</h1>
+        <p class="lead-copy">
+          Discover inspected mechanical automatics, deep-sea chronometers, and restrained architectural dress watches crafted for enduring reliability.
+        </p>
+        <div class="hero-cta-row">
+          <a href="/shop" class="btn btn-primary">Explore Collection</a>
+          <a href="/categories" class="text-action-link">Browse Categories</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img
+          src="/src/assets/images/hero_watch_showcase_1795706014732.jpg"
+          alt="Brushed titanium mechanical watch with dark guilloche dial resting on travertine stone"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="img-fallback">
+          <span>Watches Shop Signature Collection</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="assurance-strip">
+      <div>
+        <h2 class="assurance-item-title">Inspected Calibers</h2>
+        <p class="assurance-item-desc">Every movement bench-tested prior to dispatch.</p>
+      </div>
+      <div>
+        <h2 class="assurance-item-title">Two-Year Warranty</h2>
+        <p class="assurance-item-desc">Full coverage on mechanical and quartz precision.</p>
+      </div>
+      <div>
+        <h2 class="assurance-item-title">Insured Delivery</h2>
+        <p class="assurance-item-desc">Tracked courier shipping at a flat $6.90 rate.</p>
+      </div>
+      <div>
+        <h2 class="assurance-item-title">30-Day Returns</h2>
+        <p class="assurance-item-desc">Unworn timepieces eligible for full exchange.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="kicker">Featured Timepieces</p>
+        <h2 class="section-title">Signature Releases</h2>
+      </div>
+      <a href="/shop" class="text-action-link">View all 7 watches</a>
+    </div>
+
+    <div class="grid-3">
+      <% featuredWatches.forEach(function(watch) { %>
+        <article class="card">
+          <a href="/product?id=<%= watch.id %>" class="media-frame media-frame--4-3">
+            <img
+              src="/img/p<%= watch.id %>.jpg"
+              alt="<%= watch.name %>"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <div class="img-fallback">
+              <span><%= watch.name %></span>
+            </div>
+          </a>
+
+          <div class="card-body">
+            <p class="card-meta"><%= watch.categoryName %> · <%= watch.reference %></p>
+            <h3 class="card-title">
+              <a href="/product?id=<%= watch.id %>"><%= watch.name %></a>
+            </h3>
+            <p class="card-desc"><%= watch.movement %> · <%= watch.caseDiameter %></p>
+
+            <div class="card-footer-row">
+              <span class="price-text">$<%= watch.price.toLocaleString('en-US') %></span>
+              <a href="/product?id=<%= watch.id %>" class="btn btn-subtle">View Details</a>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section-block section-block--tinted">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="kicker">Three Disciplines</p>
+        <h2 class="section-title">Browse by Collection</h2>
+      </div>
+      <a href="/categories" class="text-action-link">All categories</a>
+    </div>
+
+    <div class="grid-3">
+      <% categories.forEach(function(category) { %>
+        <article class="card">
+          <a href="/shop?id=<%= category.id %>" class="media-frame media-frame--4-3">
+            <img
+              src="/img/p<%= category.id %>.jpg"
+              alt="<%= category.name %>"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <div class="img-fallback">
+              <span><%= category.name %></span>
+            </div>
+          </a>
+
+          <div class="card-body">
+            <p class="card-meta"><%= category.count %> Timepieces</p>
+            <h3 class="card-title">
+              <a href="/shop?id=<%= category.id %>"><%= category.name %></a>
+            </h3>
+            <p class="card-desc"><%= category.tagline %></p>
+
+            <div class="card-footer-row">
+              <a href="/shop?id=<%= category.id %>" class="btn btn-secondary btn-full">View <%= category.name %></a>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section id="aboutUs" class="section-block">
+  <div class="container">
+    <div class="atelier-grid">
+      <div class="media-frame media-frame--4-3">
+        <img
+          src="/src/assets/images/craft_watchmaking_bench_1795706013826.jpg"
+          alt="Watchmaker workbench with brass loupe and open mechanical movement"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="img-fallback">
+          <span>Horology Atelier</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="kicker">Our Atelier</p>
+        <h2 class="section-title">Regulated by Hand, Built for Daily Wear</h2>
+        <p class="lead-copy mt-md">
+          Every timepiece entering Watches Shop undergoes multi-position timing inspection, pressure verification, and strap fitting before leaving our bench. Whether you wear a 300-meter titanium world timer or a slim dress watch, durability and honest craft remain our benchmark.
+        </p>
+
+        <div class="atelier-stats">
+          <div>
+            <p class="stat-value tabular-nums">72 hrs</p>
+            <p class="stat-label">Timing regulation test</p>
+          </div>
+          <div>
+            <p class="stat-value tabular-nums">300 m</p>
+            <p class="stat-label">Dive pressure rating</p>
+          </div>
+          <div>
+            <p class="stat-value tabular-nums">2 Years</p>
+            <p class="stat-label">Atelier movement cover</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

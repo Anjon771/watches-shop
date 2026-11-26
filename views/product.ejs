@@ -1,0 +1,125 @@
+<%- include('partials/header', { pageTitle: product.name }) %>
+
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/shop">Shop</a>
+    <% if (category) { %>
+      <span aria-hidden="true">/</span>
+      <a href="/shop?id=<%= category.id %>"><%= category.name %></a>
+    <% } %>
+    <span aria-hidden="true">/</span>
+    <span><%= product.name %></span>
+  </nav>
+
+  <div class="pdp-grid">
+    <div class="pdp-gallery">
+      <div class="media-frame media-frame--4-3">
+        <img
+          src="/img/p<%= product.id %>.jpg"
+          alt="<%= product.name %>"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="img-fallback">
+          <span><%= product.name %></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pdp-purchase">
+      <p class="card-meta">
+        <%= category ? category.name : 'Collection' %> · Ref. <%= product.reference %> · <%= product.inStock ? 'In Stock' : 'Out of Stock' %>
+      </p>
+      <h1 class="section-title"><%= product.name %></h1>
+      <p class="pdp-price">$<%= product.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></p>
+      <p class="lead-copy"><%= product.description %></p>
+
+      <div class="spec-grid">
+        <div>
+          <p class="spec-label">Movement</p>
+          <p class="spec-value"><%= product.movement %></p>
+        </div>
+        <div>
+          <p class="spec-label">Case</p>
+          <p class="spec-value"><%= product.caseDiameter %></p>
+        </div>
+        <div>
+          <p class="spec-label">Water Resistance</p>
+          <p class="spec-value"><%= product.waterResistance %></p>
+        </div>
+        <div>
+          <p class="spec-label">Strap</p>
+          <p class="spec-value"><%= product.strap %></p>
+        </div>
+      </div>
+
+      <form class="pdp-buy-form" method="post" action="/product?id=<%= product.id %>">
+        <div class="qty-field">
+          <label for="quantity">Quantity</label>
+          <select name="quantity" id="quantity" class="select-control">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+        <button type="submit" name="add_to_cart" value="1" class="btn btn-primary flex-grow">
+          Add to Bag
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <section id="reviews" class="reviews-section">
+    <p class="kicker">Verified Owners</p>
+    <h2 class="section-title">Collector Reviews (<%= product.reviews.length %>)</h2>
+
+    <div class="reviews-grid">
+      <div>
+        <% if (product.reviews.length > 0) { %>
+          <% product.reviews.forEach(function(review) { %>
+            <article class="review-item">
+              <div class="review-header">
+                <span class="review-author"><%= review.author %></span>
+                <span class="review-meta"><%= review.rating %> / 5 · <%= review.date %></span>
+              </div>
+              <p class="card-desc review-comment"><%= review.comment %></p>
+            </article>
+          <% }); %>
+        <% } else { %>
+          <p class="lead-copy">No reviews submitted yet for this reference.</p>
+        <% } %>
+      </div>
+
+      <div class="review-form-box">
+        <h3 class="card-title mb-sm">Write a Review</h3>
+        <form action="/product/review?id=<%= product.id %>" method="post" class="flex-col-gap-md">
+          <div class="form-field">
+            <label for="reviewAuthor" class="form-label">Your Name</label>
+            <input id="reviewAuthor" type="text" name="author" class="input-control" placeholder="Collector name" required>
+          </div>
+          <div class="form-field">
+            <label for="reviewRating" class="form-label">Rating</label>
+            <select id="reviewRating" name="rating" class="select-control">
+              <option value="5">5 — Exceptional</option>
+              <option value="4">4 — Very Good</option>
+              <option value="3">3 — Satisfactory</option>
+              <option value="2">2 — Fair</option>
+              <option value="1">1 — Poor</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="reviewComment" class="form-label">Notes</label>
+            <textarea id="reviewComment" name="comment" rows="3" class="input-control" placeholder="Share impressions on accuracy, finishing, and comfort..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary">Submit Review</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<%- include('partials/footer') %>
